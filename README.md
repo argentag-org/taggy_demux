@@ -176,6 +176,23 @@ which would correspond to sequencing read VH00444:319:AAFV5MHM5:1:1101:18421:236
 
 For this format, the barcode is not included in the content of the fastq file, but is instead provided in the file name (one file per barcode combination/cell).
 
+### Paired-end read fastq format (`--out-fmt=paired`)
+
+Designed for paired-end Illumina reads. Only works in combination with `--in-fmt=paired` (or via the `illu` preset, which implies both `--out-fmt=paired` and `--in-fmt=paired`). This will expect the barcode-end read file (typically R1) as the main argument and the transcript-end read file (typically R2) via --mate-file. This could look something like:
+
+    bin/taggy_demux -T 32 -o "$OUTPUT_DIR" --presets=illu --mate-file=R2_001.fastq R1_001.fastq
+
+The program will output two files called `R1.fastq` and `R2.fastq`. The `R1.fastq` output file will have data in the following format:
+
+    BBBBBBBBBBBBBBBBUUUUUUUUUUUU
+
+where
+
+* `BBBBBBBBBBBBBBBB` is a unique 16-nt nucleotide pseudobarcode which identifies a specific cell. This results from a mapping from ArgenTag's barcode triplets to a single, artificial 16-nt sequence.
+* `UUUUUUUUUUUU` is the 12-nt UMI.
+
+The `R2.fastq` output file will preserve the data in the original transcript-end read file.
+
 # Chimera splitting
 
 Chimera splitting refers to an optional step run before demultiplexing, whereby common chimeric reads are split into two or more subreads, which are then processed normally. This was previously done with a standalone "split.sh" script, which has since been merged to the main program as an optional flag `-s` (or its long form `--split-chims`). For split reads, each resulting subread keeps the original read ID, followed by a dash and the subread number (e.g. if read ID `@VH00444:319:AAFV5MHM5:1:1101:18421:23605` is split into two, this will result in two subreads `@VH00444:319:AAFV5MHM5:1:1101:18421-23605-1` and `@VH00444:319:AAFV5MHM5:1:1101:18421:23605-2`).
