@@ -10,14 +10,17 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
 
 ## Usage
 
+The only required argument is an input file, but a wide range of options can be used to tune program behavior. Users are encouraged to specify at least ``--num_threads`` (short form `-T`) and one of the available [presets](#preset), along with the output directory (``--output-dir`` or ``-o``). Below is a description of each option and its arguments (if any), copied verbatim from the program help (``taggy_demux --help``). Default values for each option are shown in square brackets. Specific examples are shown below under [Examples and downstream analysis](#examples-and-downstream-analysis).
+
     Usage: taggy_demux [OPTION...] input-file
-    taggy_demux 4.0.0 -- a demultiplexer for ArgenTag reads
+    taggy_demux 4.0.3 -- a demultiplexer for ArgenTag reads
     
-      -2, --mate-file=FILE       Read mate reads from FILE.
+      -2, --mate-file=FILE       Read mate reads from FILE. [NULL]
       -c, --umi-pre=INT          Use INT as UMI pre context. [2]
       -C, --umi-post=INT         Use INT as UMI post context. [2]
       -d, --darwin               Output entity list for plotting with the darwin
-                                 analysis tool.
+                                 analysis tool. This is currently for
+                                 internal/debug use only. [FALSE]
       -D, --max-edit-d=INT/FLOAT Maximum edit distance to consider for linker
                                  alignment (-1 means no limit). If float and < 1,
                                  intepreted as a relative maximum edit dist. If
@@ -52,11 +55,10 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
       -T, --num-threads=INT      Use INT parallel threads [1]
       -u, --umi-start=INT        Use INT as UMI start coordinate. [24]
       -U, --umi-end=INT          Use INT as UMI end coordinate. [39]
-      -w, --whitelist=FILE       Use custom barcode whitelist file.
+      -w, --whitelist=FILE       Use custom barcode whitelist file. [NULL]
       -x, --presets=STRING       Presets for sequencing technology (hifi, ont,
-                                 illu), bead design (v1, v2) and kit type (cell,
-                                 nuclei). Can be combined via "+" (e.g.
-                                 --presets=ont+v1 or -x hifi+v2+nuclei).
+                                 illu)and bead design (v1, v2). Can be combined via
+                                 "+" (e.g. --presets=ont+v1).
       -?, --help                 Give this help list
           --usage                Give a short usage message
       -v, --version              Print program version and exit.
@@ -68,7 +70,7 @@ For the customer-facing pipeline, the entire pipeline (except for an optional [c
 
 For convenience, common combinations of flags are grouped into presets, which can be passed via the `-x` flag (or its long form, `--presets`). The following presets are available:
 
-Bead design:
+Bead design (please contact your ArgenTag PoC if unsure about your bead version):
 
     -x v1 / --presets=v1: equivalent to -u 24 -U 39 -c 2 -C 2
     -x v2 / --presets=v2: equivalent to -u 24 -U 41 -c 4 -C 2
